@@ -2,7 +2,8 @@
 
 The pair of a document: X.en.md next to X.md, or, when the name changes with the language (docs/formato-padron.md
 and docs/padron-format.md), the one its [English] or [Español] link names at the top; the two must name each other.
-CLAUDE.md, licenses and the templates in .github/, which carry both languages inside, are left out.
+The files a copy keeps out of git on its own (by exact name in .git/info/exclude), licenses and the templates in
+.github/, which carry both languages inside, are left out.
 
 In every .md it also checks that each relative link leads to a file that exists, and to a heading of it when it has
 an anchor, and that a document does not send its reader to the other language when there is a version in its own
@@ -42,9 +43,21 @@ def documents() -> list[str]:
     return sorted(p for p in found if (ROOT / p).is_file())
 
 
+def local_names() -> set[str]:
+    try:
+        lines = (ROOT / ".git" / "info" / "exclude").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return set()
+    names = (line.strip() for line in lines)
+    return {n for n in names if n and not n.startswith("#") and not set("*?[]/!\\") & set(n)}
+
+
+LOCAL_NAMES = local_names()
+
+
 def left_out(path: str) -> bool:
     name = posixpath.basename(path)
-    return path.startswith(".github/") or name == "CLAUDE.md" or name.startswith(("LICENSE", "CHANGELOG"))
+    return path.startswith(".github/") or name in LOCAL_NAMES or name.startswith(("LICENSE", "CHANGELOG"))
 
 
 def prose(text: str) -> list[str]:
