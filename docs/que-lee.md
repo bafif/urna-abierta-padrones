@@ -2,8 +2,8 @@
 
 [English](what-it-reads.md)
 
-El escáner lee padrones hechos como tabla: PDF escaneados, PDF con texto y fotos. Lo que lee el lector y lo que lee
-`urna-padrones extract` es lo mismo.
+El lector lee padrones hechos como tabla: PDF escaneados, PDF con texto y fotos. Con sus pantallas o con
+`urna-padrones extract`, lee lo mismo.
 
 ## Tablas con encabezado
 
@@ -30,7 +30,7 @@ traer dos listas armadas distinto.
 ## El formato de facultad
 
 Un padrón con las columnas número, nombre, carrera, legajo, documento, calidad y firma, en ese orden, se lee aunque su
-encabezado no se reconozca: si una página no tiene un encabezado que el escáner conozca, la tabla se lee con esas
+encabezado no se reconozca: si una página no tiene un encabezado que el lector conozca, la tabla se lee con esas
 columnas. Si alguna página tiene arriba un título como «Mesa Nº 3», cada fila suma su mesa (ver [Mesas](#mesas)).
 
 En los legajos con la forma `A-1234/5`, el número después de la barra es un dígito verificador (módulo 11, con pesos de

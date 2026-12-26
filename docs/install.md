@@ -2,8 +2,11 @@
 
 [Español](instalar.md)
 
-The reader comes ready to use for Windows, macOS and Linux: there is no need to install Python or anything else.
-Download the file for your computer from the [latest release](../../../releases/latest):
+**There is no published version yet.** Meanwhile, open it
+[from a copy of the repository](#from-a-copy-of-the-repository).
+
+Once there is one, the reader will come ready for Windows, macOS and Linux, without installing Python or anything else.
+The file for your computer is downloaded from the [latest release](../../../releases/latest):
 
 | Your computer | File |
 |---|---|

@@ -2,8 +2,10 @@
 
 [English](install.md)
 
-El lector viene armado para Windows, macOS y Linux: no hace falta instalar Python ni nada más. Bajá el archivo de tu
-computadora de la [última versión](../../../releases/latest):
+**Todavía no hay una versión publicada.** Mientras tanto, abrilo [desde una copia del repo](#desde-una-copia-del-repo).
+
+Cuando la haya, el lector va a venir armado para Windows, macOS y Linux, sin instalar Python ni nada más. El archivo de
+tu computadora se baja de la [última versión](../../../releases/latest):
 
 | Tu computadora | Archivo |
 |---|---|

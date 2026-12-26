@@ -1,4 +1,4 @@
-# Urna Abierta: escáner de padrones
+# Urna Abierta: lector de padrones
 
 **Pasa un padrón en PDF o en foto al formato abierto que lee Urna Abierta, sin que salga de tu computadora.**<br>
 [English](README.en.md) · [Descargar](#descargar) · [Cómo se usa](docs/uso.md)
@@ -14,7 +14,7 @@ con pantallas en el navegador o desde la terminal.
   si lo pedís desde la terminal, con tu propia clave, se lee con un servicio de IA externo.
 - **Lee la tabla por su encabezado.** Encuentra cada columna por su nombre («DNI», «Apellido y nombre», «Mesa»…), en
   cualquier orden, en PDF escaneados, PDF con texto y fotos.
-- **Nada dudoso se descarta.** Una fila con un valor que no tiene su forma, o que el modelo no leyó seguro, queda para
+- **Lo dudoso se muestra, no se adivina.** Una fila con un valor que no tiene su forma, o que el modelo no leyó seguro, queda para
   revisar: el lector la muestra con la imagen de la fila arriba de sus datos.
 - **Cada persona en su mesa.** Una columna «Mesa» o un título como «Mesa Nº 12» reparten el padrón, y el archivo trae
   una unidad por mesa.
@@ -25,8 +25,9 @@ con pantallas en el navegador o desde la terminal.
 
 ## Descargar
 
-El lector viene armado para cada sistema: no hace falta instalar Python ni nada más. Bajá el tuyo de la
-[última versión](../../releases/latest):
+**Todavía no hay una versión publicada.** Mientras tanto, el lector se abre
+[desde una copia del repo](docs/instalar.md#desde-una-copia-del-repo). Cuando la haya, va a venir armado para cada
+sistema, sin instalar Python ni nada más, en la [última versión](../../releases/latest):
 
 | Tu computadora | Archivo |
 |---|---|
@@ -45,8 +46,8 @@ abrirlo en cada sistema y cómo comprobar que el archivo es el que armó GitHub,
 2. **Elegí el padrón:** arrastrá el PDF o la foto a la ventana. Se lee página por página, y se puede cancelar.
 3. **Revisá** las filas que no quedaron claras: corregilas o confirmalas. Las que no revises quedan pendientes para la
    app.
-4. **Guardá el `.padron`** y, en Urna Abierta, subilo con «Subir el padrón». Una vez subido, borralo: tiene datos de
-   personas.
+4. **Guardá el `.padron`,** fijate que la cantidad de personas sea la del padrón impreso y, en Urna Abierta, subilo con
+   «Subir el padrón». Una vez subido, borralo: tiene datos de personas.
 
 Si el padrón ya está en una planilla de Excel o CSV, no hace falta el lector: se sube directo en la app. Los comandos
 de la terminal están en [Cómo se usa](docs/uso.md#desde-la-terminal).
@@ -55,10 +56,12 @@ de la terminal están en [Cómo se usa](docs/uso.md#desde-la-terminal).
 
 - **Lee** padrones hechos como tabla, en PDF escaneados, PDF con texto y fotos JPG, PNG o TIFF, con mesas y
   domicilios. Todavía no lee letra manuscrita ni tablas sin líneas y sin un encabezado que reconozca.
-- **El lector** se arma y se prueba sin red en las máquinas de GitHub, para Windows, macOS, Linux y Alpine. En
+- **El lector** está preparado para armarse en GitHub, para Windows, macOS, Linux y Alpine, con la primera versión. En
   computadoras con Windows o macOS todavía no se probó.
 - **Con tu propia IA** se lee solo desde la terminal, y solo se probó contra un servicio falso. El lector todavía no
   ofrece un servicio de IA gratis.
+- **Lo que viene,** junto con la app, está en la
+  [hoja de ruta](https://github.com/bafif/urna-abierta/blob/main/ROADMAP.md).
 
 ## Más documentación
 

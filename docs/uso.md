@@ -2,10 +2,10 @@
 
 [English](usage.md)
 
-El escáner se usa de dos formas: con el lector, que abre sus pantallas en el navegador y no pide terminal, o con el
-comando `urna-padrones`, que además mide la calidad de lo leído. Qué padrones entiende está en [Qué lee](que-lee.md).
+El lector se usa de dos formas: con sus pantallas, que se abren en el navegador y no piden terminal, o con el comando
+`urna-padrones`, que además mide la calidad de lo leído. Qué padrones entiende está en [Qué lee](que-lee.md).
 
-## El lector
+## Con sus pantallas
 
 El lector lleva paso a paso, con una pregunta por pantalla. Arranca en el idioma del navegador, castellano o inglés, y
 se puede cambiar en cualquier pantalla.

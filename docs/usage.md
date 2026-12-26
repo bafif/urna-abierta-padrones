@@ -2,11 +2,11 @@
 
 [Español](uso.md)
 
-The scanner is used in two ways: with the reader, which opens its screens in the browser and needs no terminal, or
-with the `urna-padrones` command, which also measures the quality of what was read. Which rolls it understands is in
+The reader is used in two ways: with its screens, which open in the browser and need no terminal, or with the
+`urna-padrones` command, which also measures the quality of what was read. Which rolls it understands is in
 [What it reads](what-it-reads.md).
 
-## The reader
+## With its screens
 
 The reader goes step by step, with one question per screen. It opens in the browser's language, Spanish or English,
 and the language can be changed on any screen.

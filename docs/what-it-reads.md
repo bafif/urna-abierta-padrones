@@ -2,8 +2,8 @@
 
 [Español](que-lee.md)
 
-The scanner reads rolls laid out as tables: scanned PDFs, PDFs with text and photos. The reader and
-`urna-padrones extract` read the same things.
+The reader reads rolls laid out as tables: scanned PDFs, PDFs with text and photos. With its screens or with
+`urna-padrones extract`, it reads the same things.
 
 ## Tables with a header
 
@@ -30,7 +30,7 @@ may hold two lists laid out differently.
 ## The faculty layout
 
 A roll with the columns number, name, program, student number, document, status and signature, in that order, is read
-even when its header is not recognised: if a page has no header the scanner knows, the table is read with those
+even when its header is not recognised: if a page has no header the reader knows, the table is read with those
 columns. If some page has a title such as «Mesa Nº 3» above it, each row adds its polling table (see
 [Polling tables](#polling-tables)).
 

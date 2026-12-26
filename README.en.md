@@ -1,4 +1,4 @@
-# Urna Abierta: voter roll scanner
+# Urna Abierta: voter roll reader
 
 **Turns a voter roll in PDF or in a photo into the open format Urna Abierta reads, without it leaving your
 computer.**<br>
@@ -15,7 +15,7 @@ app, through screens in the browser or from the terminal.
   ask for it from the terminal, with your own key, is it read by an external AI service.
 - **It reads the table by its header.** It finds each column by its name («DNI», «Apellido y nombre», «Mesa»…), in any
   order, in scanned PDFs, PDFs with text and photos.
-- **Nothing doubtful is dropped.** A row with a value that does not have its shape, or that the model was not sure
+- **What is doubtful is shown, not guessed.** A row with a value that does not have its shape, or that the model was not sure
   of, is left for review: the reader shows it with the image of the row above its data.
 - **Everyone at their polling table.** A «Mesa» column or a title such as «Mesa Nº 12» splits the roll, and the file
   has one unit per table.
@@ -26,8 +26,9 @@ app, through screens in the browser or from the terminal.
 
 ## Download
 
-The reader comes ready for each system: there is no need to install Python or anything else. Download yours from the
-[latest release](../../releases/latest):
+**There is no published version yet.** Meanwhile, the reader opens
+[from a copy of the repository](docs/install.md#from-a-copy-of-the-repository). Once there is one, it will come ready for
+each system, without installing Python or anything else, in the [latest release](../../releases/latest):
 
 | Your computer | File |
 |---|---|
@@ -47,8 +48,8 @@ How to open it on each system, and how to check that the file is the one GitHub 
 2. **Choose the roll:** drag the PDF or the photo into the window. It is read page by page, and it can be cancelled.
 3. **Review** the rows that were not clear: fix them or confirm them. The ones you do not review stay pending for the
    app.
-4. **Save the `.padron` file** and, in Urna Abierta, upload it with “Upload the roll”. Once it is uploaded, delete it:
-   it holds people's data.
+4. **Save the `.padron` file,** check that the number of people is the one in the printed roll and, in Urna Abierta,
+   upload it with “Upload the roll”. Once it is uploaded, delete it: it holds people's data.
 
 If the roll is already in an Excel or CSV spreadsheet, you do not need the reader: upload it straight into the app.
 The terminal commands are in [Usage](docs/usage.md#from-the-terminal).
@@ -57,10 +58,12 @@ The terminal commands are in [Usage](docs/usage.md#from-the-terminal).
 
 - **It reads** rolls laid out as tables, in scanned PDFs, PDFs with text and JPG, PNG or TIFF photos, with polling
   tables and addresses. It does not read handwriting yet, nor tables without ruling and without a header it knows.
-- **The reader** is built and checked offline on GitHub's machines, for Windows, macOS, Linux and Alpine. It has not
-  been tried yet on computers running Windows or macOS.
+- **The reader** is set up to be built on GitHub, for Windows, macOS, Linux and Alpine, with the first version. It has
+  not been tried yet on computers running Windows or macOS.
 - **With your own AI**, a roll can be read only from the terminal, and this has only been tried against a fake
   service. The reader does not offer a free AI service yet.
+- **What comes next,** along with the app, is in the
+  [roadmap](https://github.com/bafif/urna-abierta/blob/main/ROADMAP.en.md).
 
 ## More documentation
 
