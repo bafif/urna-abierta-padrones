@@ -77,6 +77,35 @@ Only `id` and `full_name` are required.
 Only `id` and `name` are required. `declared_total` is how many people the printed roll says the unit has, if it says
 so.
 
+## Types and limits
+
+The app checks each row against these rules. One that does not follow them is not loaded, and the app says which field
+failed, without showing what the row says.
+
+| Field | Type | Maximum | Can it be `null`? |
+|---|---|---|---|
+| `id`, of a person or of a unit | text | 64 characters | no |
+| `full_name` | text | 200 | no |
+| `family_name`, `given_names` | text | 120 each | no: if not known, leave it out |
+| `table` | text, the `id` of a unit | 64 | yes |
+| `order` | integer from 1 | | yes |
+| `identifiers` | list of `{type, value}` | 10; `type`, 20, and `value`, 40 | no |
+| `address` | text | 200 | yes |
+| `birth_year` | number | | yes |
+| `extra` | text, number, `true`, `false` or `null` per field | 30 fields, with keys of 40 | no |
+| `review.status` | `ok` or `pending` | | no |
+| `name`, `level` and `parent` of a unit | text | 120, 40 and 64 | only `parent` |
+| `declared_total` | number | | no: if not known, leave it out |
+| `title` of `manifest.json` | text | 200 | no |
+| `key` and `label` of `extra_fields` | text | 40 and 80 | no |
+
+- No text can be empty: what is not known is left out.
+- An `extra` text over 200 characters is cut, and whatever goes past the other limits of `extra` is left out. The person is
+  loaded anyway.
+- If two rows share an `id` and are the same person, the first one is loaded. If the name is another, both are loaded, and
+  the second one gets another `id` and is left for review.
+- A file can hold up to a million people.
+
 ## Compatibility
 
 A minor version only adds optional fields. Any other change is a major version.
