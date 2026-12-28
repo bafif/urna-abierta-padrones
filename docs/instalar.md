@@ -2,9 +2,7 @@
 
 [English](install.md)
 
-**Todavía no hay una versión publicada.** Mientras tanto, abrilo [desde una copia del repo](#desde-una-copia-del-repo).
-
-Cuando la haya, el lector va a venir armado para Windows, macOS y Linux, sin instalar Python ni nada más. El archivo de
+El lector viene armado para Windows, macOS y Linux, sin instalar Python ni nada más. El archivo de
 tu computadora se baja de la [última versión](../../../releases/latest):
 
 | Tu computadora | Archivo |
@@ -74,7 +72,7 @@ este repositorio.
 
 ## Desde una copia del repo
 
-Si la [página de versiones](../../../releases) todavía no tiene ninguna, el lector se abre desde una terminal. Con
+El lector también se abre desde una terminal, sin bajar el archivo armado. Con
 [uv](https://docs.astral.sh/uv/) instalado, en una copia de este repo (en GitHub, «Code» → «Download ZIP»):
 
 ```sh

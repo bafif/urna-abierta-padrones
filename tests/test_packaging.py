@@ -191,7 +191,9 @@ def test_a_release_says_what_to_download_in_both_languages():
     root = Path(__file__).resolve().parents[1]
     workflow = (root / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     notes = (root / ".github" / "release-notes.md").read_text(encoding="utf-8")
-    assert '--draft --generate-notes --notes-file "$RUNNER_TEMP/notes.md"' in workflow
+    assert '--generate-notes --notes-file "$RUNNER_TEMP/notes.md"' in workflow
+    # A version is a draft until its files are there and the tests pass.
+    assert "--draft --target" in workflow and "needs: [version, tests, lector, lector-musl]" in workflow
     assert "en español y en inglés" in notes and "in Spanish and English" in notes
     # Each part points to the README of its language, at a heading that exists.
     for readme, heading in (("README.md", "## Descargar"), ("README.en.md", "## Download")):

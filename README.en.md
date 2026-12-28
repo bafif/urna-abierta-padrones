@@ -26,9 +26,8 @@ app, through screens in the browser or from the terminal.
 
 ## Download
 
-**There is no published version yet.** Meanwhile, the reader opens
-[from a copy of the repository](docs/install.md#from-a-copy-of-the-repository). Once there is one, it will come ready for
-each system, without installing Python or anything else, in the [latest release](../../releases/latest):
+The [latest release](../../releases/latest) has the reader ready for each system, without installing Python or anything
+else:
 
 | Your computer | File |
 |---|---|

@@ -25,9 +25,7 @@ con pantallas en el navegador o desde la terminal.
 
 ## Descargar
 
-**Todavía no hay una versión publicada.** Mientras tanto, el lector se abre
-[desde una copia del repo](docs/instalar.md#desde-una-copia-del-repo). Cuando la haya, va a venir armado para cada
-sistema, sin instalar Python ni nada más, en la [última versión](../../releases/latest):
+La [última versión](../../releases/latest) trae el lector armado para cada sistema, sin instalar Python ni nada más:
 
 | Tu computadora | Archivo |
 |---|---|

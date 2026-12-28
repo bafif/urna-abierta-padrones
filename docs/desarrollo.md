@@ -27,13 +27,15 @@ Están en `src/urna_padrones/lector/ui/`. El tema y sus letras son copias de la 
 
 ## Cómo se arma el lector
 
-Los archivos de cada versión los arma GitHub Actions (`.github/workflows/release.yml`) cuando se sube una etiqueta
-`v*`, cada uno en una máquina del sistema para el que es: Windows x64, macOS con chip Apple, macOS con Intel, Linux x64
-(Ubuntu 22.04) y Linux x64 con musl (un contenedor de Alpine 3.24). Nunca se arman en una computadora personal, para
-que no lleven rutas ni nombres de nadie. Cada máquina arma el lector, corre su prueba propia sin red, comprueba que no
-se bajó nada y que la telemetría de onnxruntime quedó apagada, escribe el archivo con su SHA-256 y su constancia, y lo
-sube a la versión, que se publica cuando están los cinco. El mismo flujo se puede correr a mano sobre `main`, desde
-«Actions», «Release», «Run workflow»: arma y prueba los cinco igual, sin crear ni publicar ninguna versión.
+Cada cambio que llega a `main` es una versión, con la fecha y un número que siempre crece: `v2026.12.27-45`. Los
+archivos los arma GitHub Actions (`.github/workflows/release.yml`), cada uno en una máquina del sistema para el que es:
+Windows x64, macOS con chip Apple, macOS con Intel, Linux x64 (Ubuntu 22.04) y Linux x64 con musl (un contenedor de
+Alpine 3.24). Nunca se arman en una computadora personal, para que no lleven rutas ni nombres de nadie. Cada máquina
+arma el lector, corre su prueba propia sin red, comprueba que no se bajó nada y que la telemetría de onnxruntime quedó
+apagada, escribe el archivo con su SHA-256 y su constancia, y lo sube a la versión, que se publica cuando están los
+cinco y pasaron las pruebas en los tres sistemas. Si algo falla, la que se baja sigue siendo la anterior. El mismo
+flujo se puede correr a mano, desde «Actions», «Release», «Run workflow»: arma y prueba los cinco igual, sin crear ni
+publicar ninguna versión.
 
 Para armarlo para tu sistema, en tu computadora:
 

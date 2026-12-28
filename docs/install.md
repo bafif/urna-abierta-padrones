@@ -2,10 +2,7 @@
 
 [Español](instalar.md)
 
-**There is no published version yet.** Meanwhile, open it
-[from a copy of the repository](#from-a-copy-of-the-repository).
-
-Once there is one, the reader will come ready for Windows, macOS and Linux, without installing Python or anything else.
+The reader comes ready for Windows, macOS and Linux, without installing Python or anything else.
 The file for your computer is downloaded from the [latest release](../../../releases/latest):
 
 | Your computer | File |
@@ -74,7 +71,7 @@ verified with the [GitHub CLI](https://cli.github.com):
 
 ## From a copy of the repository
 
-If the [releases page](../../../releases) has no release yet, the reader opens from a terminal. With
+The reader also opens from a terminal, without downloading the built file. With
 [uv](https://docs.astral.sh/uv/) installed, in a copy of this repository (on GitHub, "Code" → "Download ZIP"):
 
 ```sh

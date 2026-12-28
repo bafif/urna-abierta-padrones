@@ -1,8 +1,13 @@
 name: Tests
 
 on:
-  push:
   pull_request:
+  # Every push to main is a version: release.yml runs these, and publishes nothing if they fail.
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   # The Python that uv installs, the version in .python-version, as in the release builds.
