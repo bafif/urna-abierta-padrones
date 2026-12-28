@@ -70,6 +70,27 @@ def order_report(records: list[dict]) -> dict:
     }
 
 
+def numbering_gaps(rows: list[tuple[int, str | None]]) -> tuple[int, list[int]]:
+    """How many people the numbers of a roll say are missing, and on which pages, from (page, order) of each row.
+
+    Only a jump that the rows around it confirm counts: they follow one another up to it, and again from it on. One
+    number read wrong, or a list that starts again from 1, is not somebody missing.
+    """
+    known = [(i, page, int(order)) for i, (page, order) in enumerate(rows) if order and order.isascii() and order.isdigit()]
+
+    def follow(first: tuple[int, int, int], second: tuple[int, int, int]) -> bool:
+        return second[2] - first[2] == second[0] - first[0]
+
+    missing, pages = 0, set()
+    for k in range(1, len(known) - 1):
+        before, after = known[k - 1], known[k]
+        skipped = (after[2] - before[2]) - (after[0] - before[0])
+        if skipped > 0 and (k < 2 or follow(known[k - 2], before)) and follow(after, known[k + 1]):
+            missing += skipped
+            pages.add(after[1])
+    return missing, sorted(pages)
+
+
 def report(records: list[dict]) -> dict:
     total = len(records)
     valid = Counter()

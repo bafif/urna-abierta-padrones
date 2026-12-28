@@ -171,12 +171,19 @@ def _read_row(
             row.confidence[column] = second_confidence
 
 
+def names_someone(row: Row) -> bool:
+    """Whether a row has «Family, Given» or a legajo, even if one letter was read wrong: it is somebody, and a person
+    looks at it, although its numbers could not be read."""
+    family, _, given = row.raw.get("name", "").partition(",")
+    return all(sum(c.isalpha() for c in part) >= 2 for part in (family, given)) or has_number(row, "file_number")
+
+
 def is_header(row: Row) -> bool:
-    """A row is a person only if it has a number or a document: anything else is a heading."""
+    """A row is a person if it has a number, a document, or what names someone: anything else is a heading."""
     has_order = row.checked("order").value is not None
     has_document = row.checked("document").value is not None
     named_like_header = fields.fold(row.raw.get("name", "")).startswith(("nombre", "apellido"))
-    return named_like_header or not (has_order or has_document)
+    return named_like_header or not (has_order or has_document or names_someone(row))
 
 
 def join_name(row: Row) -> None:
@@ -196,14 +203,14 @@ def has_number(row: Row, column: str) -> bool:
 
 def is_person(row: Row) -> bool:
     """In a roll found by its header, a row is a person when it has a document, or a name with a number or a
-    name that looks like one. Anything else, such as a repeated header or a page footer, is not."""
+    name that looks like one, even with a letter read wrong. Anything else, such as a repeated header or a page footer, is not."""
     name = row.checked("name")
     if fields.fold(row.raw.get("name", "")).startswith(("nombre", "apellido")):
         return False
     if has_number(row, "document"):
         return True
     numbered = any(has_number(row, column) for column in ("order", "file_number"))
-    return bool(name.value) and (numbered or name.valid)
+    return bool(name.value) and (numbered or name.valid or names_someone(row))
 
 
 def fits_faculty(header: Header) -> bool:

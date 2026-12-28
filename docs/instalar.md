@@ -43,7 +43,7 @@ Si en vez del lector aparece un aviso de que no se pudo cargar el motor de lectu
    con «Cerrar el lector», o solo, media hora después de cerrar la pestaña.
 
 Si cerraste la pestaña sin querer, volvé a abrirla desde el historial del navegador: mientras el lector sigue abierto,
-abrir la app de nuevo no abre otra pestaña. Lo que el lector escribe, con su dirección, queda en
+abrir la app de nuevo no abre otra pestaña. Vuelve al padrón que estabas revisando, con todo lo que ya habías revisado. Lo que el lector escribe, con su dirección, queda en
 `~/Library/Logs/Urna Abierta/lector.log`.
 
 ## En Linux

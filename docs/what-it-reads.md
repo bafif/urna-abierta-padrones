@@ -82,7 +82,10 @@ than 120 million pixels (more than a 108-megapixel photo or a page scanned at 10
 - In a roll with polling tables, if the row was left without one.
 
 A row left for review is never dropped: the reader shows it so it can be fixed, and in the `.padron` file it stays
-marked to be reviewed in the app.
+marked to be reviewed in the app. So does a person whose numbers could not be read, and a document without its shape is
+written as it is.
+
+At the end, if the numbering of the roll jumps, the reader says how many people are missing and on which page to look.
 
 ## What it does not read yet
 

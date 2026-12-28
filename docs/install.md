@@ -43,7 +43,7 @@ If instead of the reader you get a message saying the reading engine could not b
    with "Close the reader", or by itself half an hour after you close the tab.
 
 If you closed the tab by mistake, open it again from the browser's history: while the reader is still open, opening
-the app again does not open another tab. What the reader writes, its address included, goes to
+the app again does not open another tab. It goes back to the roll you were reviewing, with everything already reviewed. What the reader writes, its address included, goes to
 `~/Library/Logs/Urna Abierta/lector.log`.
 
 ## On Linux

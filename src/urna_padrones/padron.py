@@ -38,8 +38,10 @@ def elector_from(record: dict, index: int) -> dict:
     document = record.get("document") if record.get("valid", {}).get("document") else None
     file_number = record.get("file_number") if record.get("valid", {}).get("file_number") else None
     identifiers = []
-    if document:
-        identifiers.append({"type": "DNI", "value": str(document)})
+    # A number without the shape of a document goes too, as the app takes it from a spreadsheet: whoever looks at the
+    # row there has something to compare. It never gives the id.
+    if record.get("document"):
+        identifiers.append({"type": "DNI", "value": str(record["document"])})
     if file_number:
         identifiers.append({"type": "legajo", "value": str(file_number)})
     # The same person keeps the same id when a corrected roll is loaded again.
@@ -59,7 +61,7 @@ def elector_from(record: dict, index: int) -> dict:
     extra = {key: record[key] for key in ("program", "status") if record.get(key)}
     if extra:
         elector["extra"] = extra
-    pending = record.get("needs_review") or not record.get("name") or not identifiers or bad_order
+    pending = record.get("needs_review") or not record.get("name") or not (document or file_number) or bad_order
     elector["review"] = {"status": "pending" if pending else "ok"}
     return elector
 

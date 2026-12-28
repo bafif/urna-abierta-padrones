@@ -54,6 +54,8 @@
       'summary.doubtful': 'Para mirar',
       'summary.noTable': 'Estas páginas no tenían una tabla y no se leyeron: {pages}.',
       'summary.noTable.one': 'La página {pages} no tenía una tabla y no se leyó.',
+      'summary.missing': 'Según la numeración, faltan {n} personas. Compará con el original: {pages}.',
+      'summary.missing.one': 'Según la numeración, falta una persona. Compará con el original: {pages}.',
       'summary.start': 'Empezar a revisar',
       'summary.continue': 'Seguir revisando',
       'summary.next': 'Seguir',
@@ -157,6 +159,8 @@
       'summary.doubtful': 'To check',
       'summary.noTable': 'These pages had no table and were not read: {pages}.',
       'summary.noTable.one': 'Page {pages} had no table and was not read.',
+      'summary.missing': 'Going by the numbering, {n} people are missing. Compare with the original: {pages}.',
+      'summary.missing.one': 'Going by the numbering, one person is missing. Compare with the original: {pages}.',
       'summary.start': 'Start reviewing',
       'summary.continue': 'Keep reviewing',
       'summary.next': 'Continue',
@@ -372,7 +376,8 @@
         eyebrow: t('step', { n: 3 }), title: t('summary.title'), text: t(s.doubtful ? 'summary.text' : 'summary.text.none'),
         body: `<div class="dos-datos"><div><span class="cuando">${t('summary.people')}</span><span class="cifra" data-testid="people">${s.people}</span></div>
             <div><span class="cuando">${t('summary.doubtful')}</span><span class="cifra" data-testid="doubtful">${s.doubtful - reviewed}</span></div></div>
-          ${pages.length ? `<p class="estado" data-testid="no-table">${t(pages.length === 1 ? 'summary.noTable.one' : 'summary.noTable', { pages: pages.join(', ') })}</p>` : ''}`,
+          ${pages.length ? `<p class="estado" data-testid="no-table">${t(pages.length === 1 ? 'summary.noTable.one' : 'summary.noTable', { pages: pages.join(', ') })}</p>` : ''}
+          ${s.missing ? `<p class="estado" data-testid="missing">${t(s.missing === 1 ? 'summary.missing.one' : 'summary.missing', { n: s.missing, pages: s.missing_pages.map((n) => t('review.page', { n }).toLowerCase()).join(', ') })}</p>` : ''}`,
         footer: s.doubtful > reviewed
           ? `<button class="enlace" data-action="later">${t('review.later')}</button>${button('boton primario', t(reviewed ? 'summary.continue' : 'summary.start'), 'review', { iconName: 'flecha' })}`
           : button('boton primario', t('summary.next'), 'later', { iconName: 'flecha' }),
@@ -676,11 +681,21 @@
     if (state.screen !== 'closed' && state.screen !== 'lost') call('state').catch(() => undefined);
   }, 5 * 60 * 1_000);
 
+  /** A page opened again goes back to the roll the reader still has, with everything already reviewed. */
+  async function resume() {
+    const { body } = await call('state');
+    if (!['reading', 'done', 'failed'].includes(body.state)) return render();
+    state.progress = body;
+    if (body.state === 'reading') go('reading');
+    await follow();
+  }
+
   // The language chosen the last time, if there was one, before drawing anything.
   call('language')
     .then(({ body }) => {
       if (body.language === 'es' || body.language === 'en') state.language = body.language;
     })
     .catch(() => undefined)
-    .finally(render);
+    .then(resume)
+    .catch(() => undefined);
 })();

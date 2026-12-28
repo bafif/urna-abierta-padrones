@@ -37,11 +37,18 @@ def test_a_row_becomes_a_person_with_a_stable_id():
     assert person["review"] == {"status": "ok"}
 
 
-def test_a_document_that_does_not_validate_is_not_used_and_asks_for_a_look():
-    person = elector_from(record(valid={"document": False, "file_number": False}), 4)
-    assert person["id"] == "f-5"
-    assert person["identifiers"] == []
+def test_a_document_without_its_shape_is_kept_but_gives_no_id():
+    odd = {"document": "990001", "valid": {"document": False, "file_number": True}}
+    person = elector_from(record(**odd, needs_review=True), 4)
+    assert person["id"] == "l-P-1234/5"
+    assert person["identifiers"][0] == {"type": "DNI", "value": "990001"}
     assert person["review"] == {"status": "pending"}
+    # Someone looked at it and said it is right: it stays as it is on paper.
+    confirmed = elector_from(record(**odd, needs_review=False), 4)
+    assert confirmed["identifiers"] == person["identifiers"]
+    assert confirmed["review"] == {"status": "ok"}
+    alone = elector_from(record(document=None, valid={"document": False, "file_number": False}), 4)
+    assert (alone["id"], alone["identifiers"], alone["review"]) == ("f-5", [], {"status": "pending"})
 
 
 def test_a_doubtful_row_stays_and_is_marked():

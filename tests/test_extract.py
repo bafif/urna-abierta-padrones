@@ -4,6 +4,7 @@ import pytest
 from PIL import ImageFont
 
 from fake_roll import FONT_SIZE, ROW_HEIGHT, accent_font_path, draw_page, fake_rows
+from urna_padrones import table
 from urna_padrones.fields import fold
 from urna_padrones.table import extract_page
 
@@ -56,3 +57,16 @@ def test_every_row_knows_its_band_and_the_page_angle(extracted):
     assert tops == sorted(tops)
     assert all(abs((bottom - top) - ROW_HEIGHT) <= 4 for top, bottom, _, _ in (row.band for row in found))
     assert len({row.skew for row in found}) == 1 and abs(found[0].skew) > 0.3
+
+
+def test_a_row_whose_numbers_could_not_be_read_stays_for_review():
+    def row(**raw):
+        return table.Row(page=0, position=1, raw=raw)
+
+    for someone in (row(name="Prueba, Carla", program="Civil"), row(name="Prueba, Car1a"), row(file_number="P-1234/5")):
+        assert not table.is_header(someone)
+        assert someone.needs_review()
+    for heading in (row(name="Apellido, Nombre"), row(name="Ingeniería Civil"), row()):
+        assert table.is_header(heading)
+    by_header = table.Row(page=0, position=1, raw={"name": "Prueba, Car1a"}, layout=table.BY_HEADER)
+    assert table.is_person(by_header) and by_header.needs_review()

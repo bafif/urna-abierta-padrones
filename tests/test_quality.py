@@ -1,4 +1,4 @@
-from urna_padrones.quality import crosscheck, edit_distance_one, order_report
+from urna_padrones.quality import crosscheck, edit_distance_one, numbering_gaps, order_report
 from urna_padrones.table import build_vocabulary, edit_distance, smooth_by_neighbours
 
 
@@ -91,3 +91,18 @@ def test_a_value_alone_among_its_neighbours_is_corrected():
     smoothed = smooth_by_neighbours(values)
     assert smoothed[8] == "Civil"
     assert smoothed[-1] == "Física"
+
+
+def test_the_numbering_says_how_many_people_are_missing_and_where():
+    def gaps(*orders):
+        return numbering_gaps([(1 + i // 3, None if n is None else str(n)) for i, n in enumerate(orders)])
+
+    assert gaps(1, 2, 3, 4, 5) == (0, [])
+    assert gaps(1, 2, 4, 5, 6) == (1, [1])
+    assert gaps(1, 2, 3, 50, 51, 52) == (46, [2])
+    # A row whose number could not be read is there: nobody is missing.
+    assert gaps(1, 2, None, 4, 5) == (0, [])
+    assert gaps(1, 2, None, 5, 6) == (1, [2])
+    # One number read wrong, and a list that starts again.
+    assert gaps(1, 2, 13, 4, 5) == (0, [])
+    assert gaps(1, 2, 3, 1, 2, 3) == (0, [])

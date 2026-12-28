@@ -82,7 +82,10 @@ toda la foto. Un PNG con el fondo transparente se lee sobre papel blanco. Una im
 - En un padrón con mesas, si la fila quedó sin mesa.
 
 Una fila para revisar nunca se descarta: el lector la muestra para corregirla, y en el archivo `.padron` queda marcada
-para que se revise en la app.
+para que se revise en la app. Queda también la persona a la que no se le pudieron leer los números, y un documento que no
+tiene su forma va escrito tal cual.
+
+Al terminar, si la numeración del padrón da un salto, el lector dice cuántas personas faltan y en qué página mirar.
 
 ## Lo que todavía no lee
 

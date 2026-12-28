@@ -16,6 +16,7 @@ from typing import BinaryIO
 from ..errors import RollError
 from ..padron import padron_bytes, padron_summary
 from ..pages import check_roll
+from ..quality import numbering_gaps
 from ..reading import COLUMNS, ReadRow, RollReading, read_roll, row_image
 from ..table import CONFIDENCE_CHECKED, EXTRA, SURE_CONFIDENCE
 
@@ -219,11 +220,14 @@ class Session:
     def _summary(self) -> dict:
         reading = self.reading
         counts = padron_summary(reading.records())
+        missing, missing_pages = numbering_gaps([(row.page + 1, row.values.get("order")) for row in reading.rows])
         return {
             "people": counts["people"],
             "to_review": counts["to_review"],
             "doubtful": len(self.doubtful),
             "reviewed": len(self.reviewed & set(self.doubtful)),
+            "missing": missing,
+            "missing_pages": missing_pages,
             "pages_read": reading.pages_read,
             "pages_without_table": [page + 1 for page in reading.pages_without_table],
         }
